@@ -1,0 +1,25 @@
+services:
+  api:
+    image: devops-eval:1.0.0
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      API_KEY: "test123"
+    networks:
+      - app-network
+
+  
+  mongo:
+    image: mongo:6.0
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
